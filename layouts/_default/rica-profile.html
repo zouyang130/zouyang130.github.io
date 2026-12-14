@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="rica-directory rica-profile">
+  <header class="rica-profile-header">
+    {{ with resources.Get .Params.photo }}
+      {{ $portrait := .Resize "640x" }}
+      <div class="rica-profile-portrait"><img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Yang Zou"></div>
+    {{ end }}
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="rica-profile-role">{{ .Params.role }}</p>
+      <p>{{ .Params.affiliation }}</p>
+      <ul class="rica-profile-links">
+        <li><a href="mailto:{{ .Params.email }}">Email</a></li>
+        {{ range .Params.links }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+      </ul>
+    </div>
+  </header>
+  <div class="rica-profile-content">
+    <h2>Biography</h2>
+    <p>Yang Zou {{ .Params.bio.opening }}</p>
+    <p>{{ .Params.bio.appointments }}</p>
+    <p>{{ .Params.bio.service | markdownify }}</p>
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

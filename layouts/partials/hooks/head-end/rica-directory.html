@@ -1,0 +1,26 @@
+{{ if or (eq .Layout "rica-teaching") (eq .Layout "rica-people") (eq .Layout "rica-profile") (eq .Layout "rica-news") }}
+<style>
+  .rica-directory{max-width:1210px;margin:0 auto;padding:clamp(1.4rem,4vw,3.7rem) clamp(1.15rem,5vw,4rem);color:#191919;font:1rem/1.55 system-ui,sans-serif}
+  .rica-directory h1,.rica-directory h2,.rica-directory h3,.rica-directory h4{font-family:inherit;color:#191919;font-weight:650;line-height:1.15}
+  .rica-directory h1{margin:0 0 1.65rem;font-size:clamp(2.45rem,5vw,3.7rem);letter-spacing:-.048em}
+  .rica-directory h2{margin:0 0 1.1rem;font-size:clamp(1.65rem,3vw,2.3rem);letter-spacing:-.027em}
+  .rica-directory h3{margin:0 0 .85rem;font-size:1.13rem}
+  .rica-directory h4{margin:.8rem 0 .2rem;font-size:1.14rem}
+  .rica-directory a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+  .rica-directory :focus-visible{outline:2px solid #191919;outline-offset:3px}
+  .rica-directory-section{border-top:1px solid #deded9;padding:1.55rem 0 1.9rem}
+  .rica-member-group + .rica-member-group{margin-top:1.7rem}
+  .rica-member-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:1.3rem 1.7rem;list-style:none;margin:0;padding:0}
+  .rica-member{min-width:0}
+  .rica-member img{width:100%;max-width:192px;height:auto;aspect-ratio:1;object-fit:cover;display:block;background:#f3f3f0}
+  .rica-member p{margin:0;color:#505050;font-size:.92rem;max-width:27ch}
+  .rica-directory-note{color:#515151;font-size:.93rem;margin:.25rem 0 1rem}
+  .rica-institutions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.4rem,5vw,4rem)}
+  .rica-course-list{margin:0;padding:0;list-style:none}
+  .rica-course-list li{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.55rem;padding:.68rem 0;border-bottom:1px solid #e6e6e0}
+  .rica-course-list li:last-child{border-bottom:none}
+  .rica-course-code{font-weight:650;font-size:.87rem;letter-spacing:.015em}
+  .rica-course-list small{display:block;color:#555;font-size:.81rem}
+  @media(max-width:720px){.rica-institutions{grid-template-columns:1fr;gap:0}}
+</style>
+{{ end }}

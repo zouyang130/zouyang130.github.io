@@ -1,0 +1,28 @@
+{{ $slides := slice }}
+{{ range . }}
+  {{ $slide := . }}
+  {{ with resources.Get .image }}
+    {{ $slides = $slides | append (dict "image" . "alt" $slide.alt "caption" $slide.caption "position" ($slide.position | default "50% 50%")) }}
+  {{ end }}
+{{ end }}
+{{ if $slides }}
+  {{ $multiple := gt (len $slides) 1 }}
+  <section class="lab-gallery" aria-label="Research group photographs" data-lab-gallery>
+    <div id="lab-photo-track" class="lab-gallery-track"{{ if $multiple }} tabindex="0" role="region" aria-label="Photos; scroll horizontally to browse"{{ end }}>
+      {{ range $i, $slide := $slides }}
+        <figure class="lab-slide">
+          <img src="{{ .image.RelPermalink }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="{{ .alt }}" style="object-position:{{ .position | safeCSS }}" {{ if eq $i 0 }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+          {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+        </figure>
+      {{ end }}
+    </div>
+    {{ if $multiple }}
+      <div class="lab-gallery-controls" data-gallery-controls hidden>
+        <button type="button" data-step="-1" aria-controls="lab-photo-track" aria-label="Previous photo">←</button>
+        <button type="button" data-step="1" aria-controls="lab-photo-track" aria-label="Next photo">→</button>
+      </div>
+      {{ $script := resources.Get "js/lab-gallery.js" | minify | fingerprint }}
+      <script src="{{ $script.RelPermalink }}" defer></script>
+    {{ end }}
+  </section>
+{{ end }}

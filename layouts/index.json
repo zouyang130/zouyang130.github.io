@@ -1,0 +1,36 @@
+{{- $items := slice -}}
+{{- $sections := slice "projects" "people" "publication" "post" "event" "teaching" "join" -}}
+{{- range site.Pages -}}
+  {{- $directory := "" -}}
+  {{- with .File -}}{{- $directory = .ContentBaseName -}}{{- end -}}
+  {{- if and (or .IsHome (and .IsPage (in (slice "projects" "people" "join" "yang-zou") $directory)) (and .IsSection (in $sections .Section)) (and .IsPage (in (slice "project" "post" "event") .Section))) (not .Draft) -}}
+    {{- $type := index (dict "projects" "Research" "project" "Project" "people" "People" "post" "News" "publication" "Publications" "event" "Events" "teaching" "Teaching" "join" "Join us" "yang-zou" "People") (.Section | default $directory) | default "Site page" -}}
+    {{- $body := .Plain | replaceRE "\\s+" " " -}}
+    {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "type" $type "blurb" (.Description | default (.Summary | plainify)) "terms" (truncate 3600 $body)) -}}
+  {{- end -}}
+{{- end -}}
+{{- with site.GetPage "/people" -}}
+  {{- $peopleURL := .RelPermalink -}}
+  {{- range site.Data.rica.people.current -}}
+    {{- $group := . -}}
+    {{- range .members -}}
+      {{- if ne .name "Yang Zou" -}}{{- $items = $items | append (dict "title" .name "url" (printf "%s#%s" $peopleURL $group.id) "type" "People" "blurb" .role) -}}{{- end -}}
+    {{- end -}}
+    {{- range .groups -}}
+      {{- $university := .heading -}}
+      {{- range .members -}}
+        {{- $items = $items | append (dict "title" .name "url" (printf "%s#%s" $peopleURL $group.id) "type" "People" "blurb" $university) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range site.Data.rica.people.alumni -}}
+    {{- $items = $items | append (dict "title" .name "url" (printf "%s#alumni" $peopleURL) "type" "Alumni" "blurb" (printf "%s · PhD %d" .degree_institution (int .year))) -}}
+  {{- end -}}
+{{- end -}}
+{{- with site.GetPage "/publication" -}}
+  {{- $pubURL := .RelPermalink -}}
+  {{- range site.Data.rica.publications -}}
+    {{- $items = $items | append (dict "title" .title "url" (printf "%s#%s" $pubURL .id) "type" .type "blurb" (printf "%s · %d" .venue (int .year)) "terms" (printf "%s %s" (delimit .authors " ") .doi)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

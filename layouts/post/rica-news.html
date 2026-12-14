@@ -1,0 +1,34 @@
+{{ define "main" }}
+<div class="rica-directory rica-news">
+  <h1>{{ .Title }}</h1>
+  {{ $pages := .Paginate .RegularPages.ByDate.Reverse }}
+  <ol class="rica-news-list" role="list">
+    {{ range $pages.Pages }}
+      {{ $post := . }}
+      {{ $photo := .Resources.GetMatch "featured.*" }}
+      <li>
+        <article class="rica-news-row">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+          <div class="rica-news-story">
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ with .Description | default (.Summary | plainify) }}<p>{{ . | htmlUnescape | truncate 155 }}</p>{{ end }}
+          </div>
+          {{ with $photo }}
+            {{ if eq .ResourceType "image" }}
+              {{ $thumb := .Fill "336x224 Center webp q82" }}
+              <a class="rica-news-photo" href="{{ $post.RelPermalink }}" aria-hidden="true" tabindex="-1"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy"></a>
+            {{ end }}
+          {{ end }}
+        </article>
+      </li>
+    {{ end }}
+  </ol>
+  {{ if gt $pages.TotalPages 1 }}
+    <nav class="rica-news-pagination" aria-label="News pages">
+      {{ with $pages.Prev }}<a rel="prev" href="{{ .URL }}">← Newer news</a>{{ end }}
+      <span>Page {{ $pages.PageNumber }} of {{ $pages.TotalPages }}</span>
+      {{ with $pages.Next }}<a rel="next" href="{{ .URL }}">Older news →</a>{{ end }}
+    </nav>
+  {{ end }}
+</div>
+{{ end }}

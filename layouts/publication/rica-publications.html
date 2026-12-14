@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ $papers := sort site.Data.rica.publications "year" "desc" }}
+{{ $years := slice }}{{ range $papers }}{{ $years = $years | append .year }}{{ end }}{{ $years = uniq $years }}
+<div class="rica-pub-page">
+  <div class="lab-inner">
+    <h1>Publications</h1>
+    <p>For a complete and up-to-date publication list, see <a href="https://scholar.google.com/citations?user=pOLzOOkAAAAJ&amp;hl=en">Prof. Zou’s Google Scholar profile</a>.</p>
+    <form class="rica-pub-filters" role="search" aria-label="Filter publications" data-publication-filters hidden>
+      <label>Search<input type="search" name="q" placeholder="Title, author, venue or DOI"></label>
+      <label>Type<select name="type"><option value="">All types</option>{{ range slice "Journal article" "Conference paper" "Editorial" }}<option>{{ . }}</option>{{ end }}</select></label>
+      <label>Year<select name="year"><option value="">All years</option>{{ range $years }}<option>{{ . }}</option>{{ end }}</select></label>
+      <button type="reset">Clear</button>
+    </form>
+    <p class="sr-only" role="status" aria-live="polite" data-publication-count></p>
+    <div data-publication-list>
+    {{ range $years }}
+      <section class="rica-pub-year" data-year-group="{{ . }}" aria-labelledby="pub-year-{{ . }}">
+        <h2 id="pub-year-{{ . }}">{{ . }}</h2>
+        <ul class="rica-pub-list">
+          {{ range where $papers "year" . }}{{ partial "lab/publication.html" . }}{{ end }}
+        </ul>
+      </section>
+    {{ end }}
+    </div>
+    <p hidden data-publication-empty>No publications match those filters.</p>
+    <noscript><p>Enable JavaScript to search or filter. All publications and citations are available below.</p></noscript>
+  </div>
+</div>
+{{ $script := resources.Get "js/rica-publications.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" defer></script>
+{{ end }}

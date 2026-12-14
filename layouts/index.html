@@ -1,0 +1,82 @@
+{{ define "main" }}
+<div class="lab-home">
+  {{ $group := .Params.group }}
+  {{ with $group.slides }}
+    {{ partial "lab/gallery.html" . }}
+  {{ end }}
+
+  <section class="lab-band lab-intro" aria-labelledby="group-heading">
+    <div class="lab-inner">
+      <div class="lab-title-row">
+        <h1 id="group-heading">{{ $group.name }}</h1>
+        {{ with resources.Get "media/rica-lab-wordmark.svg" }}<img src="{{ .RelPermalink }}" width="252" height="73" alt="">{{ end }}
+      </div>
+      <p class="lab-lead">{{ $group.introduction }}</p>
+      <dl class="lab-themes">
+        {{ range $group.themes }}
+          <div><dt>{{ .name }}</dt><dd>{{ .description }}</dd></div>
+        {{ end }}
+      </dl>
+      <a class="lab-more" href="{{ "projects/" | relURL }}">Explore our research <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="lab-band lab-tint" id="about-yang-zou" aria-label="About Yang Zou">
+    <div class="lab-inner lab-pi">
+      {{ with resources.Get .Params.pi.photo }}
+        {{ $portrait := .Resize "420x" }}
+        <div class="lab-pi-portrait"><img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Yang Zou" loading="lazy"></div>
+      {{ end }}
+      {{ with site.GetPage "/yang-zou" }}
+        <div class="lab-pi-copy">
+          <p class="lab-biography">Yang Zou {{ .Params.bio.opening }}</p>
+          <p class="lab-biography">{{ .Params.bio.appointments }}</p>
+          <p class="lab-biography">{{ .Params.bio.service | markdownify }} <a class="lab-more lab-profile-link" href="{{ .RelPermalink }}">Read full profile <span aria-hidden="true">→</span></a></p>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="lab-band" aria-labelledby="news-heading">
+    <div class="lab-inner lab-module">
+      <div><h2 id="news-heading">Recent News</h2><a class="lab-more" href="{{ "post/" | relURL }}">All news <span aria-hidden="true">→</span></a></div>
+      {{ $news := (where site.RegularPages "Section" "post").ByDate.Reverse }}
+      <ul class="lab-list">
+        {{ range first 3 $news }}
+        <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ else }}<li>Group news will appear here.</li>{{ end }}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lab-band lab-tint" aria-labelledby="events-heading">
+    <div class="lab-inner lab-module">
+      <div><h2 id="events-heading">Recent &amp; Upcoming Events</h2><a class="lab-more" href="{{ "event/" | relURL }}">All events <span aria-hidden="true">→</span></a></div>
+      {{ partial "lab/events.html" (dict "limit" 3) }}
+    </div>
+  </section>
+
+  <section class="lab-band" aria-labelledby="publications-heading">
+    <div class="lab-inner lab-module">
+      <div><h2 id="publications-heading">Featured Publications</h2><a class="lab-more" href="{{ "publication/" | relURL }}">All publications <span aria-hidden="true">→</span></a></div>
+      <ul class="rica-pub-list">
+        {{ range .Params.featured_publications }}
+          {{ range where site.Data.rica.publications "doi" . }}
+            {{ partial "lab/publication.html" . }}
+          {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+  <section class="lab-band lab-tint lab-awards" aria-labelledby="selected-awards">
+    <div class="lab-inner lab-module">
+      <h2 id="selected-awards">Selected Awards</h2>
+      <ul class="lab-list">
+        {{ range .Params.selected_awards }}
+          <li><time datetime="{{ .year }}">{{ .year }}</time><div><strong>{{ .title }}</strong>{{ with .detail }}<p>{{ . }}</p>{{ end }}</div></li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+</div>
+{{ end }}

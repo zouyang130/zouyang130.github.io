@@ -1,0 +1,55 @@
+{{ if eq .Layout "rica-people" }}
+<style>
+  .rica-people{text-align:center}
+  .rica-team-section{padding:clamp(1.7rem,3.5vw,2.8rem) 0;border-top:1px solid #dfdfda}
+  .rica-team-section h2{margin:0 0 1.25rem}
+  .rica-team-section .rica-directory-note{margin:0 0 1.15rem}
+  .rica-team-section .rica-directory-note:last-child{margin-bottom:0}
+  .rica-team-section .rica-member-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:2.15rem 1.5rem;max-width:980px;margin-inline:auto}
+  .rica-team-section .rica-member{flex:0 0 calc((100% - 4.5rem)/4);min-width:0;max-width:220px;overflow-wrap:anywhere;text-align:center}
+  .rica-team-section .rica-member h3{margin:.68rem 0 .26rem;font-size:1.12rem;line-height:1.25}
+  .rica-team-section .rica-member p{max-width:none}
+  .rica-team-section .rica-member .rica-member-topic{margin:.35rem 0 0;font-size:.86rem;color:#505050}
+  .rica-member-topic span{display:inline-block;background:#f2f1ee;padding:.14rem .48rem;font-size:.78rem;color:#444}
+  .rica-team-section .rica-member .rica-avatar{display:grid;place-items:center;width:112px;height:112px;max-width:none;border-radius:50%;margin:0 auto;object-fit:cover;object-position:center top}
+  :is(#principal-investigator,#associate-investigators) ~ .rica-member-grid .rica-avatar{width:148px;height:148px}
+  .rica-team-section .rica-portrait{position:relative;overflow:hidden;background:var(--portrait-background,#eee)}
+  .rica-team-section .rica-portrait img{position:absolute;left:0;top:8%;width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:contain;object-position:top;background:transparent}
+  .rica-team-section .rica-phd-grid .rica-portrait img{position:static;width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+  .rica-portrait[data-portrait="yang-zou-loughborough.jpg"]{--portrait-background:linear-gradient(95deg,#c3c3cf,#cdcdd9)}
+  .rica-portrait[data-portrait="cheng-zhang-loughborough.jpg"]{--portrait-background:linear-gradient(95deg,#d3ced2,#dedadb)}
+  .rica-avatar-initials{background:#f1f0ed;color:#505050;font-weight:650;font-size:1.45rem;letter-spacing:.03em}
+  .rica-member-links{padding:0;list-style:none;display:flex;justify-content:center;gap:.28rem;margin:.45rem 0 0}
+  .rica-member-links a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+  .rica-member-links a:hover{background:#f1f0ed}
+  .rica-member-links svg{width:21px;height:21px}
+  .rica-people .rica-alumni{background:#f7f7f7;box-shadow:0 0 0 100vmax #f7f7f7;clip-path:inset(0 -100vmax);border:0;scroll-margin-top:4.7rem;padding-block:clamp(2rem,5vw,4.1rem);color:#313131;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
+  .rica-people .rica-alumni h2{font:500 clamp(2rem,4vw,2.625rem)/1.2 Montserrat,"Avenir Next",system-ui,sans-serif;letter-spacing:0;color:#313131;margin:0 0 1.5rem}
+  .rica-alumni-groups{max-width:820px;margin-inline:auto;text-align:left}
+  .rica-people .rica-alumni h3{font-family:Montserrat,"Avenir Next",system-ui,sans-serif}
+  .rica-people .rica-alumni h3{font-size:.95rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:#595959;margin:0 0 1rem}
+  .rica-alumni-list{list-style:none;margin:0;padding:0;border-top:1px solid #dedee0}
+  .rica-alumni-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start;padding:.72rem 0;border-bottom:1px solid #e2e2e4}
+  .rica-alumni-row:last-child{border-bottom:0}
+  .rica-alumni-row p{margin:0;line-height:1.45;overflow-wrap:anywhere}
+  .rica-alumni-row .rica-alumni-name{font-size:1.025rem;font-weight:700}
+  .rica-alumni-name a{color:#1565c0;text-decoration:none}
+  .rica-alumni-name a:hover,.rica-alumni-name a:focus-visible{text-decoration:underline}
+  .rica-alumni-row .rica-alumni-supervisor{margin-top:.13rem;font-size:.83rem;color:#4d4d4d}
+  .rica-alumni-row .rica-alumni-degree{margin-top:.12rem;font-size:.9rem;color:#5c5c5c}
+  .rica-alumni-degree abbr[title]{text-decoration:none}
+  .rica-alumni-row .rica-alumni-position{font-size:.9rem;color:#4c4c4c;text-align:right;justify-self:end;max-width:38ch}
+  .rica-alumni-position-label{display:block;margin-bottom:.15rem;font-size:.75rem;font-weight:650;color:#5c5c5c}
+  @media(max-width:560px){
+    .rica-alumni-row{grid-template-columns:1fr;gap:.24rem;padding:.6rem 0}
+    .rica-alumni-row .rica-alumni-position{text-align:left;justify-self:start;margin-top:.16rem}
+  }
+  .rica-gallery-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1rem;max-width:980px;margin-inline:auto}
+  .rica-gallery-grid figure{margin:0;flex:0 0 calc((100% - 2.2rem)/3);min-width:0}
+  .rica-gallery-grid a,.rica-gallery-grid img{display:block;width:100%}
+  .rica-gallery-grid img{height:auto;aspect-ratio:3/2;object-fit:cover}
+  .rica-gallery-grid figcaption{font-size:.85rem;color:#505050;margin:.45rem 0}
+  @media(max-width:820px){.rica-team-section .rica-member{flex-basis:calc((100% - 3rem)/3)}}
+  @media(max-width:560px){.rica-team-section .rica-member-grid{gap:1.75rem .85rem}.rica-team-section .rica-member{flex-basis:calc((100% - .85rem)/2)}.rica-team-section .rica-member .rica-avatar{width:88px;height:88px}.rica-gallery-grid figure{flex-basis:min(100%,28rem)}}
+</style>
+{{ end }}

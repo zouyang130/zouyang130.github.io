@@ -1,23 +1,30 @@
 ---
 title: Teaching
-summary: My courses
-type: landing
-
-cascade:
-  - _target:
-      kind: page
-    params:
-      show_breadcrumb: true
-
-sections:
-  - block: collection
-    id: teaching
-    content:
-      title: Teaching
-      filters:
-        folders:
-          - teaching
-    design:
-      view: article-grid
-      columns: 2
+layout: rica-teaching
+institutions:
+  - name: Loughborough University
+    period: 2026–present
+    courses:
+      - code: CVP335
+        title: Federated Building Information Modelling
+      - code: CVC045
+        title: Pre-construction BIM Coordination
+      - code: CVB110
+        title: Planning, Estimating and Cost Management
+      - code: CVB128
+        title: Project Commercial Management
+  - name: University of Auckland
+    period: 2018–2026
+    past: true
+    courses:
+      - code: CIVIL 305
+        title: Construction Informatics
+      - code: CIVIL 743
+        title: Building Information Modelling (BIM)
+      - code: CIVIL 716
+        title: Engineering Risk Management
+      - code: CIVIL 756
+        title: Capstone Project
+      - code: CIVIL 791
+        title: Construction Management
 ---

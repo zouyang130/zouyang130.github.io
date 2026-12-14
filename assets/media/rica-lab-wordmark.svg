@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 73" role="img" aria-labelledby="rica-title">
+<title id="rica-title">RICA Lab</title>
+<g fill="none" stroke="#171717" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="round">
+<path d="M5 61V14h61v47M5 32h61M5 50h61M22 61V50m26 11V50M17 32l18-18 19 18"/>
+<path d="m18 48 14-13 15 10 12-10" stroke="#582c83"/>
+</g>
+<g fill="#171717" font-family="system-ui, sans-serif"><text x="84" y="49" font-size="43" font-weight="750" letter-spacing="-2">RICA</text><text x="189" y="49" font-size="25" font-weight="550" letter-spacing="-.6">Lab</text></g>
+</svg>

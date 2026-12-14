@@ -1,0 +1,42 @@
+<style>
+  .navbar-brand:has(svg),.navbar-brand:has(img){display:inline-flex;align-items:center;gap:.75rem;white-space:nowrap}
+  .navbar-brand svg,.navbar-brand img{width:auto;height:32px;display:block;flex:none}
+  .navbar-brand svg{box-sizing:content-box;background:#4d2780;padding:.28rem .37rem}
+  .lab-title-row{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}
+  .lab-title-row img{width:clamp(7.5rem,12vw,10.5rem);height:auto;flex:none}
+  .lab-pi-copy .lab-biography{font:inherit;margin:0}
+  .lab-pi-copy .lab-biography + .lab-biography{margin-top:.8rem}
+  .lab-awards .lab-list li{grid-template-columns:4rem minmax(0,1fr)}
+  .lab-awards .lab-list strong{font-weight:600}
+  #selected-awards{scroll-margin-top:5rem}
+  .rica-pub-page{color:#161616;font:1rem/1.55 system-ui,sans-serif;padding:clamp(1.5rem,4vw,3.5rem) 0}
+  .rica-pub-page .lab-inner{max-width:1160px;margin:auto;padding-inline:clamp(1rem,4vw,3.5rem)}
+  .rica-pub-page h1{font:650 clamp(2.3rem,5vw,3.6rem)/1.1 system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 .8rem}
+  .rica-pub-page a,.lab-home .rica-pub-record a{color:inherit;text-decoration:underline;text-underline-offset:.17em}
+  .rica-pub-filters:not([hidden]){display:grid;grid-template-columns:2.25fr 1fr .8fr auto;align-items:end;gap:.85rem 1rem;margin:1.65rem 0 .8rem;padding:1rem;background:#f5f5f2;border:1px solid #e1e1da}
+  .rica-pub-filters label{font-weight:650;font-size:.86rem;min-width:0}
+  .rica-pub-filters :is(input,select,button){display:block;background:#fff;border:1px solid #92928a;width:100%;height:44px;border-radius:.12rem;margin-top:.3rem;font:400 1rem system-ui,sans-serif;padding:.45rem .65rem;color:#161616}
+  .rica-pub-filters button{width:auto;cursor:pointer}
+  .rica-pub-year{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1.25rem;padding:1.5rem 0;border-top:1px solid #deded9}
+  [data-publication-list]{margin-top:1rem}
+  .rica-pub-year h2{font:650 1.55rem/1.25 system-ui,sans-serif;margin:0;padding-top:.2rem}
+  .rica-pub-list{list-style:none;margin:0;padding:0;min-width:0}
+  .rica-pub-record{margin:0;padding:1rem 0;border-bottom:1px solid #deded9;overflow-wrap:anywhere}
+  .rica-pub-record:first-child{padding-top:0}
+  .rica-pub-record:last-child{border-bottom:0;padding-bottom:0}
+  .rica-pub-record p,.lab-home .rica-pub-record p{margin:.16rem 0}
+  .rica-pub-title{font-size:1.15rem;font-weight:580;line-height:1.4}
+  .rica-pub-authors,.rica-pub-venue{font-size:.93rem;color:#4e4e4e}
+  .rica-pub-authors strong{color:#161616;font-weight:750}
+  .rica-pub-actions{position:relative;display:flex;align-items:start;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}
+  .rica-pub-actions :is(summary,.rica-pub-button){display:inline-flex;align-items:center;border:1px solid #8c8c84;padding:.2rem .5rem;min-height:30px;background:white;font-weight:600;font-size:.8rem;cursor:pointer;text-decoration:none}
+  .rica-pub-actions summary::after{content:"+";margin-left:.3rem}
+  .rica-citation[open] summary::after{content:"−"}
+  .rica-citation[open]{flex:0 0 100%;order:2}
+  .rica-citation-panel{margin:.4rem 0 0;padding:.8rem;background:#f5f5f2;font-size:.91rem}
+  .rica-citation-panel a{display:inline-block;margin-top:.35rem}
+  .rica-no-doi{align-self:center;color:#545454;font-size:.8rem}
+  .rica-pub-page [hidden]{display:none!important}
+  .rica-pub-page :focus-visible{outline:2px solid #161616;outline-offset:3px}
+  @media(max-width:680px){.rica-pub-filters:not([hidden]){grid-template-columns:1fr 1fr}.rica-pub-filters label:first-child{grid-column:1 / -1}.rica-pub-year{display:block}.rica-pub-year h2{margin-bottom:.75rem}.lab-title-row{display:block}.lab-title-row img{margin:.8rem 0}.navbar-brand svg,.navbar-brand img{height:26px}}
+</style>

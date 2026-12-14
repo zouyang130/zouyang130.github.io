@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="rica-directory rica-teaching">
+  <h1>Teaching</h1>
+  <div class="rica-institutions">
+    {{ range $i, $institution := .Params.institutions }}
+      <section class="rica-directory-section rica-teaching-university{{ if .past }} rica-teaching-past{{ end }}" aria-labelledby="institution-{{ $i }}">
+        <div><h2 id="institution-{{ $i }}">{{ .name }}</h2><p class="rica-teaching-period">{{ .period }}</p></div>
+        <ul class="rica-course-list">
+          {{ range .courses }}
+          <li><span class="rica-course-code">{{ .code }}</span><span>{{ .title }}</span></li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

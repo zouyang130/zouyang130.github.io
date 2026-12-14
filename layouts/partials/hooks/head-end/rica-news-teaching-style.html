@@ -1,0 +1,28 @@
+{{ if or (eq .Layout "rica-news") (eq .Layout "rica-teaching") }}
+<style>
+  .rica-teaching,.rica-news{max-width:1080px}
+  .rica-teaching .rica-institutions{display:block}
+  .rica-teaching .rica-teaching-university{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(.85rem,4vw,3.2rem);align-items:start;padding-block:1.65rem}
+  .rica-teaching .rica-teaching-university h2{color:var(--rica-ink);font-size:clamp(1.25rem,2.4vw,1.75rem);margin:0 0 .35rem}
+  .rica-teaching .rica-teaching-period{color:var(--rica-muted);font-variant-numeric:tabular-nums;margin:0;font-size:.95rem}
+  .rica-teaching .rica-teaching-past,.rica-teaching .rica-teaching-past h2{color:var(--rica-muted)}
+  .rica-teaching .rica-course-list li:first-child{padding-top:0}
+  .rica-news-list{list-style:none;margin:0;padding:0}
+  .rica-news-row{display:grid;grid-template-columns:6.2rem minmax(0,1fr) clamp(105px,18vw,165px);gap:clamp(.75rem,2.6vw,1.5rem);align-items:start;border-top:1px solid var(--rica-line);padding:1.12rem 0}
+  .rica-news-row time{font-size:.83rem;color:var(--rica-muted);font-variant-numeric:tabular-nums;padding-top:.18rem}
+  .rica-news-row h2{margin:0;font-size:clamp(1.02rem,2vw,1.22rem);font-weight:650;letter-spacing:-.01em;line-height:1.34}
+  .rica-news-row h2 a{text-decoration:none}
+  .rica-news-row h2 a:hover{text-decoration:underline}
+  .rica-news-story p{font-size:.91rem;color:var(--rica-muted);margin:.37rem 0 0;line-height:1.45}
+  .rica-news-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.12rem}
+  .rica-news-pagination{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding-top:1.1rem;border-top:1px solid var(--rica-line);font-size:.91rem}
+  .rica-news-pagination span{color:var(--rica-muted)}
+  @media(max-width:650px){
+    .rica-teaching .rica-teaching-university{grid-template-columns:1fr}
+    .rica-news-row{grid-template-columns:minmax(0,1fr) clamp(65px,24vw,105px);gap:.28rem .85rem}
+    .rica-news-row time{grid-column:1;padding-top:0}
+    .rica-news-story{grid-column:1}
+    .rica-news-photo{grid-column:2;grid-row:1 / 3;align-self:start}
+  }
+</style>
+{{ end }}

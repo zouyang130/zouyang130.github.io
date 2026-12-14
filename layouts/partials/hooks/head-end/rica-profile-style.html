@@ -1,0 +1,18 @@
+{{ if eq .Layout "rica-profile" }}
+<style>
+  .rica-profile{max-width:1040px}
+  .rica-profile-header{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:clamp(1.35rem,5vw,3.2rem);align-items:center;margin:0 0 2.5rem}
+  .rica-profile-portrait{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(95deg,#c3c3cf,#cdcdd9)}
+  .rica-profile-portrait img{position:absolute;display:block;top:8%;left:0;width:100%;height:auto}
+  .rica-profile-header h1{margin:0 0 .6rem}
+  .rica-profile-header p{margin:.22rem 0}
+  .rica-profile-role{font-size:1.14rem;font-weight:620}
+  .rica-profile-links{display:flex;flex-wrap:wrap;gap:.38rem 1.05rem;list-style:none;padding:0;margin:.82rem 0 0;font-size:.92rem}
+  .rica-profile-content{max-width:75ch;margin-inline:auto}
+  .rica-profile-content h2{border-top:1px solid var(--rica-line);margin:1.75rem 0 .9rem;padding-top:1.5rem}
+  .rica-profile-content p{margin:.8rem 0}
+  .rica-profile-content ul{margin:.8rem 0;padding-left:1.3rem;list-style:disc}
+  .rica-profile-content li{margin:.32rem 0}
+  @media(max-width:580px){.rica-profile-header{grid-template-columns:1fr;gap:1.18rem}.rica-profile-portrait{max-width:155px}}
+</style>
+{{ end }}

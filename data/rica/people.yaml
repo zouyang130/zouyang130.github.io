@@ -1,0 +1,148 @@
+current:
+  - id: principal-investigator
+    heading: Principal Investigator
+    members:
+      - name: Yang Zou
+        role: Professor of Construction Automation and Robotics
+        photo: media/yang-zou-loughborough.jpg
+        profile: /yang-zou/
+        email: y.zou2@lboro.ac.uk
+        scholar: https://scholar.google.com/citations?user=pOLzOOkAAAAJ&hl=en
+        linkedin: https://uk.linkedin.com/in/yangzou89
+  - id: associate-investigators
+    heading: Associate Investigators & Postdocs
+    members:
+      - name: Cheng Zhang
+        role: Lecturer in Digital and Sustainable Infrastructure
+        photo: media/cheng-zhang-loughborough.jpg
+        profile: https://www.lboro.ac.uk/schools/abce/staff/cheng-zhang/
+        email: C.Zhang8@lboro.ac.uk
+        linkedin: https://uk.linkedin.com/in/cheng-zhang-b3637516a
+        scholar: https://scholar.google.com/citations?hl=en&user=Yf5ItiwAAAAJ
+  - id: phd-students
+    heading: PhD Students
+    groups:
+      - heading: Loughborough University
+        members:
+          - name: Yishan Cheng
+            initials: YC
+            photo: media/people/yishan-cheng.jpg
+          - name: Boran Zhou
+            initials: BZ
+            photo: media/people/boran-zhou.jpg
+      - heading: University of Auckland
+        members:
+          - name: Li Xu
+            initials: LX
+            photo: media/people/li-xu.jpg
+            profile: https://hera.org.nz/people/li-xu/
+          - name: Zhengxing Chen
+            initials: ZC
+            photo: media/people/zhengxing-chen.jpg
+            profile: https://nz.linkedin.com/in/zhengxing-chen-b660b325a
+          - name: Salik Ahmed Khan
+            initials: SK
+            photo: media/people/salik-ahmed-khan.jpg
+            profile: https://nz.linkedin.com/in/salikahmedkhan
+          - name: Yunhao Wu
+            initials: YW
+            photo: media/people/yunhao-wu.jpg
+            profile: https://profiles.auckland.ac.nz/yunhao-wu
+          - name: Biaoli Gao
+            initials: BG
+            photo: media/people/biaoli-gao.jpg
+            profile: https://github.com/gaobiaoli
+          - name: Yan Li
+            initials: YL
+            photo: media/people/yan-li.jpg
+            profile: /post/20250301-welcome-yan-li/
+          - name: Wangbing Li
+            initials: WL
+            photo: media/people/wangbing-li.jpg
+            profile: https://profiles.auckland.ac.nz/wangbing-li
+alumni:
+  - name: Ajay Kumar Agrawal
+    year: 2026
+    supervision_group: primary
+    period: 2022–26
+    degree_institution: University of Auckland
+    institution: The University of Hong Kong
+    role: Postdoctoral Fellow
+    profile: https://www.arch.hku.hk/staff/rec/agrawal-ajay-kumar/
+  - name: Tao Yang
+    year: 2026
+    supervision_group: primary
+    period: 2022–26
+    degree_institution: University of Auckland
+    institution: Nanyang Technological University
+    role: Postdoctoral Fellow
+  - name: Zhen Zhang
+    year: 2026
+    supervision_group: primary
+    period: 2023–26
+    degree_institution: University of Auckland
+    institution: HND HMB Limited
+    role: Digital Construction Project Manager
+  - name: Cheng Zhang
+    year: 2024
+    supervision_group: primary
+    period: 2020–24
+    degree_institution: University of Auckland
+    institution: Loughborough University
+    role: Lecturer in Digital and Sustainable Infrastructure
+    profile: https://www.lboro.ac.uk/schools/abce/staff/cheng-zhang/
+  - name: Feng Wang
+    year: 2024
+    supervision_group: primary
+    period: 2019–24
+    supervision: "Primary supervisor"
+    degree_institution: University of Auckland
+    institution: The University of Hong Kong
+    role: Postdoctoral Fellow
+    profile: https://hk.linkedin.com/in/feng-wang-3ab72b200
+  - name: Tirth Patel
+    year: 2024
+    supervision_group: co
+    period: 2019–23
+    supervision: "Co-supervisor"
+    degree_institution: University of Canterbury
+    institution: University of Canterbury
+    role: Postdoctoral Fellow
+    profile: https://buildinginstitute.nz/about-us/young-professional-advisors
+  - name: Xiaofei Yang
+    year: 2024
+    supervision_group: co
+    period: 2019–23
+    supervision: "Co-supervisor"
+    institution: NYU Abu Dhabi
+    role: Postdoctoral Fellow
+    degree_institution: University of Auckland
+    profile: https://www.auckland.ac.nz/en/news/2025/06/12/five-of-the-best--vice-chancellor-awards-prizes-for-best-doctora.html
+  - name: Sajjad Hassanpour
+    year: 2023
+    supervision_group: primary
+    period: 2019–23
+    supervision: "Primary from 2022; previously co-supervisor"
+    institution: Auckland Transport
+    role: Engineer
+    degree_institution: University of Auckland
+  - name: Abhinaw Sai Erri Pradeep
+    year: 2022
+    supervision_group: primary
+    period: 2018–22
+    supervision: "Primary from 2019"
+    degree_institution: University of Auckland
+    institution: University of Auckland
+    role: Professional Teaching Fellow
+    profile: https://profiles.auckland.ac.nz/a-sai
+gallery:
+  - image: media/group-2025-12-16.jpg
+    alt: Research group members posing together in a park
+    caption: Group Gathering, December 2025
+    position: "50% 54%"
+  - post: "/post/20240923 September 2024 Group Meeting and Farewell to Tianlong copy 2"
+    alt: A photo from the Smart Digital Lab group meeting in Auckland
+    caption: Group Meeting, September 2024
+  - post: "/post/20240724 SDL Open Day"
+    alt: A photo from the Smart Digital Lab Open Day in Auckland
+    caption: Open Day, July 2024

@@ -1,4 +1,4 @@
 ---
-title: Recent news
-view: article-grid
+title: News
+layout: rica-news
 ---

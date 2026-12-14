@@ -1,0 +1,39 @@
+:root{--rica-paper:#fff;--rica-ink:#161616;--rica-muted:#545454;--rica-tint:#f5f5f2;--rica-line:#deded9;--rica-link:#1565c0}
+:root.dark{--rica-paper:#141414;--rica-ink:#f0f0ef;--rica-muted:#c3c3c0;--rica-tint:#222222;--rica-line:#414140;--rica-link:#8dbdff}
+.rica-nav-icon{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.rica-nav-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rica-nav-icon:hover{color:var(--rica-link)}
+.rica-appearance{position:relative}
+.rica-appearance summary{list-style:none}
+.rica-appearance summary::-webkit-details-marker{display:none}
+.rica-appearance fieldset{position:absolute;z-index:20;inset-inline-end:0;top:100%;margin:0;padding:.45rem .75rem .55rem;min-width:9rem;border:1px solid var(--rica-line);background:var(--rica-paper);color:var(--rica-ink);box-shadow:0 .4rem 1rem #0002}
+.rica-appearance label{display:flex;align-items:center;gap:.5rem;padding:.28rem .05rem;cursor:pointer}
+.rica-appearance legend{font-size:.78rem;background:var(--rica-paper);padding-inline:.2rem}
+#rica-site-search{inset:0;width:min(680px,calc(100% - 2rem));max-height:82vh;margin:auto;padding:clamp(1rem,4vw,1.8rem);border:1px solid var(--rica-line);border-radius:.35rem;background:var(--rica-paper);color:var(--rica-ink);box-shadow:0 .8rem 3rem #0004;overflow:auto}
+#rica-site-search::backdrop{background:#0007}
+.rica-search-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}
+.rica-search-head h2{margin:0;color:inherit;font:650 1.4rem/1.2 system-ui,sans-serif}
+.rica-search-head button{font-size:1.7rem;line-height:1;width:42px;height:42px;color:inherit}
+#rica-search-input{width:100%;padding:.65rem .75rem;border:1px solid var(--rica-line);border-radius:.18rem;background:var(--rica-paper);color:var(--rica-ink)}
+#rica-search-input::placeholder{color:var(--rica-muted);opacity:1}
+.rica-search-status{font-size:.86rem;color:var(--rica-muted);margin:.66rem 0}
+.rica-search-results{margin:0;padding:0;list-style:none}
+.rica-search-results li{border-top:1px solid var(--rica-line);margin:0;padding:.65rem 0}
+.rica-search-results a{color:var(--rica-link);font-weight:620;text-decoration:underline;text-underline-offset:.15em}
+.rica-search-results p{margin:.15rem 0 0;color:var(--rica-muted);font-size:.85rem}
+[data-publication]{scroll-margin-top:5.5rem}
+[data-publication]:target{outline:2px solid var(--rica-link);outline-offset:4px}
+html.dark body,html.dark .page-body{background:var(--rica-paper);color:var(--rica-ink)}
+html.dark header .navbar,html.dark .navbar-brand,html.dark header .navbar a,html.dark .rica-nav-icon{color:var(--rica-ink)}
+html.dark .lab-home{--lab-ink:var(--rica-ink);--lab-muted:var(--rica-muted);--lab-line:var(--rica-line);--lab-tint:var(--rica-tint);background:var(--rica-paper)}
+html.dark .lab-title-row img{background:#fff;border-radius:.22rem;padding:.35rem}
+html.dark .lab-gallery-controls button{color:var(--rica-ink);background:var(--rica-paper);border-color:var(--rica-line)}
+html.dark .rica-directory,html.dark .rica-directory :is(h1,h2,h3,h4),html.dark .rica-pub-page,html.dark .rica-pub-authors strong{color:var(--rica-ink)}
+html.dark :is(.rica-directory-note,.rica-team-section .rica-member p,.rica-course-list small,.rica-gallery-grid figcaption,.rica-pub-authors,.rica-pub-venue,.rica-no-doi){color:var(--rica-muted)}
+html.dark :is(.rica-team-section,.rica-directory-section,.rica-course-list li,.rica-pub-record,.rica-pub-year,.rica-alumni-list,.rica-alumni-row){border-color:var(--rica-line)}
+html.dark .rica-people .rica-alumni{background:var(--rica-tint);color:var(--rica-ink);box-shadow:0 0 0 100vmax var(--rica-tint)}
+html.dark .rica-people .rica-alumni :is(h3,.rica-alumni-degree,.rica-alumni-supervisor,.rica-alumni-position,.rica-alumni-position-label){color:var(--rica-muted)}
+html.dark .rica-alumni-name a{color:var(--rica-link)}
+html.dark :is(.rica-avatar-initials,.rica-member-topic span,.rica-member-links a:hover,.rica-pub-filters:not([hidden]),.rica-citation-panel){background:var(--rica-tint);color:var(--rica-ink);border-color:var(--rica-line)}
+html.dark :is(.rica-pub-filters :is(input,select,button),.rica-pub-actions :is(summary,.rica-pub-button)){background:var(--rica-paper);color:var(--rica-ink);border-color:var(--rica-line)}
+html.dark :is(.rica-directory,.rica-pub-page) :focus-visible{outline-color:var(--rica-link)}

@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{ $team := site.Data.rica.people }}
+<div class="rica-directory rica-people">
+  <h1>Meet the Team</h1>
+  {{ range $team.current }}
+    <section class="rica-team-section" aria-labelledby="{{ .id }}">
+      <h2 id="{{ .id }}">{{ .heading }}</h2>
+      {{ with .note }}<p class="rica-directory-note">{{ . }}</p>{{ end }}
+      {{ with .members }}
+        <ul class="rica-member-grid">
+          {{ range . }}{{ partial "lab/team-card.html" . }}{{ end }}
+        </ul>
+      {{ end }}
+      {{ with .groups }}
+      <ul class="rica-member-grid rica-phd-grid">
+        {{ range . }}
+          {{ $university := .heading }}
+          {{ range .members }}{{ partial "lab/team-card.html" (merge . (dict "university" $university)) }}{{ end }}
+        {{ end }}
+      </ul>
+      {{ end }}
+    </section>
+  {{ end }}
+
+  <section id="alumni" class="rica-team-section rica-alumni" aria-labelledby="alumni-title">
+    <h2 id="alumni-title">Alumni</h2>
+    <div class="rica-alumni-groups">
+      <h3>PhD Students</h3>
+      {{ $schoolLabels := dict "University of Auckland" "Auckland" "University of Canterbury" "Canterbury" }}
+      <ul class="rica-alumni-list" role="list">
+        {{ range sort $team.alumni "year" "desc" }}
+          <li class="rica-alumni-row">
+            <div>
+              <p class="rica-alumni-name">{{ $name := .name }}{{ with .profile }}<a href="{{ . }}">{{ $name }}</a>{{ else }}{{ $name }}{{ end }}</p>
+              {{ if eq .supervision_group "primary" }}<p class="rica-alumni-supervisor">Primary Supervisor</p>{{ else if eq .supervision_group "co" }}<p class="rica-alumni-supervisor">Co-supervisor</p>{{ end }}
+              <p class="rica-alumni-degree">{{ $school := .degree_institution }}{{ with index $schoolLabels $school }}<abbr title="{{ $school }}">{{ . }}</abbr>{{ else }}{{ $school }}{{ end }}, PhD {{ .year }}</p>
+            </div>
+            {{ if or .role .institution }}
+              <p class="rica-alumni-position"><span class="rica-alumni-position-label">Current Position</span>{{ if and .role .institution }}<span>{{ .role }}</span><br><span>{{ .institution }}</span>{{ else }}<span>{{ .role | default .institution }}</span>{{ end }}</p>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rica-team-section" aria-labelledby="photo-gallery">
+    <h2 id="photo-gallery">Photo Gallery</h2>
+    <div class="rica-gallery-grid">
+      {{ range $team.gallery }}
+        {{ $item := . }}
+        {{ $photo := "" }}
+        {{ with .image }}{{ $photo = resources.Get . }}{{ end }}
+        {{ if and .post (not $photo) }}
+          {{ with site.GetPage .post }}{{ $photo = .Resources.GetMatch "featured.*" }}{{ end }}
+        {{ end }}
+        {{ with $photo }}
+          {{ $thumb := .Fit "840x600" }}
+          <figure>
+            <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" aria-label="Open full-size photo: {{ $item.caption }}">
+              <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $item.alt }}" loading="lazy" style="object-position: {{ $item.position | default "50% 50%" | safeCSS }}">
+            </a>
+            <figcaption>{{ $item.caption }}</figcaption>
+          </figure>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+</div>
+{{ end }}

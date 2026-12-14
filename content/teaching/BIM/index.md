@@ -2,7 +2,8 @@
 title: CIVIL743 Building Information Modelling (BIM)
 summary: ''
 date: 2024-07-29
-type: docs
+type: teaching
+layout: legacy-redirect
 math: false
 tags:
   - Building Information Modelling

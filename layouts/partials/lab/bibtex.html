@@ -1,0 +1,26 @@
+{{ $kind := cond (eq .type "Conference paper") "inproceedings" "article" -}}
+{{ $venueKey := cond (eq $kind "inproceedings") "booktitle" "journal" -}}
+{{ $fields := slice
+  (dict "key" "author" "value" (delimit .authors " and "))
+  (dict "key" "title" "value" .title)
+  (dict "key" "year" "value" (string .year))
+  (dict "key" $venueKey "value" .venue)
+  (dict "key" "volume" "value" .volume)
+  (dict "key" "number" "value" .issue)
+  (dict "key" "pages" "value" (replaceRE "[–—]|([0-9])-([0-9])" "${1}--${2}" .pages))
+  (dict "key" "doi" "value" .doi)
+  (dict "key" "url" "value" .source)
+  (dict "key" "note" "value" .status)
+-}}
+{{ $bib := printf "@%s{%s" $kind .id -}}
+{{ range $fields -}}
+  {{ if .value -}}
+    {{ $value := .value -}}
+    {{ if not (in (slice "doi" "url") .key) -}}
+      {{ $value = replaceRE "([#%&_$])" "\\${1}" $value -}}
+    {{ end -}}
+    {{ if eq .key "title" }}{{ $value = printf "{%s}" $value }}{{ end -}}
+    {{ $bib = printf "%s,\n  %s = {%s}" $bib .key $value -}}
+  {{ end -}}
+{{ end -}}
+{{ return (printf "%s\n}\n" $bib) }}

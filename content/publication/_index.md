@@ -1,5 +1,7 @@
 ---
 title: Publications
+layout: rica-publications
+
 cms_exclude: true
 
 # View.

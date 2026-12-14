@@ -1,0 +1,4 @@
+{{- $nav := resources.Get "js/rica-navigation.js" | minify | fingerprint -}}
+<script src="{{ $nav.RelPermalink }}" defer data-search-index="{{ "index.json" | relURL }}"></script>
+{{- $colors := resources.Get "css/rica-display.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $colors.RelPermalink }}">

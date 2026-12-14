@@ -1,0 +1,53 @@
+{{ if .IsHome }}
+<style>
+  .page-body{margin-block:0}
+
+  .lab-home{--lab-ink:#161616;--lab-muted:#545454;--lab-line:#deded9;--lab-tint:#f5f5f2;--lab-gutter:clamp(1.25rem,5vw,5rem);color:var(--lab-ink);background:#fff;font:1.0625rem/1.6 system-ui,sans-serif}
+  .lab-home h1,.lab-home h2,.lab-home dt{color:var(--lab-ink);font-family:inherit;font-weight:650;line-height:1.12;letter-spacing:-.027em}
+  .lab-home h1{font-size:clamp(2.05rem,4.1vw,3.8rem);max-width:23ch;margin:.65rem 0 1.1rem;text-wrap:balance}
+  .lab-home h2{font-size:clamp(1.85rem,3vw,2.8rem);margin:0 0 .7rem;text-wrap:balance}
+  .lab-home p{margin:.5rem 0 .8rem}
+  .lab-home a{color:var(--lab-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+  .lab-home a:hover{text-decoration-thickness:2px}
+  .lab-home :focus-visible{outline:2px solid var(--lab-ink);outline-offset:4px}
+  .lab-inner{max-width:1280px;margin:0 auto;padding-inline:var(--lab-gutter)}
+  .lab-band{padding-block:clamp(2.4rem,5.5vw,5.2rem);border-bottom:1px solid var(--lab-line)}
+  .lab-tint{background:var(--lab-tint)}
+  .lab-gallery{width:100%;position:relative;background:var(--lab-tint)}
+  .lab-gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .lab-gallery-track::-webkit-scrollbar{display:none}
+  .lab-gallery-track:focus-visible{outline-offset:-4px}
+  .lab-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+  .lab-slide img{display:block;width:100%;height:clamp(250px,35vw,535px);object-fit:cover}
+  .lab-slide figcaption{margin:0 auto;max-width:1280px;padding:.55rem var(--lab-gutter);font-size:.8rem;color:var(--lab-muted)}
+  .lab-gallery-controls{position:absolute;right:var(--lab-gutter);bottom:3rem;display:flex;gap:.5rem}
+  .lab-gallery-controls[hidden]{display:none}
+  .lab-gallery-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #222;background:#fff;color:#161616;font:1.25rem/1 system-ui;cursor:pointer}
+  .lab-gallery-controls button[aria-disabled="true"]{color:#626262;cursor:default;background:#eee}
+  .lab-home .lab-eyebrow{margin:0 0 .65rem;color:var(--lab-muted);font-size:.77rem;font-weight:650;letter-spacing:.105em;text-transform:uppercase}
+  .lab-eyebrow span{margin:0 .4rem}
+  .lab-home .lab-lead{max-width:67ch;font-size:clamp(1.09rem,1.55vw,1.24rem)}
+  .lab-themes{margin:1.65rem 0 1.3rem;padding:1.15rem 0 0;border-top:1px solid var(--lab-line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 2rem}
+  .lab-home dt{margin:0 0 .35rem;font-size:1.1rem;letter-spacing:-.01em}
+  .lab-home dd{margin:0;color:var(--lab-muted);font-size:.965rem}
+  .lab-pi{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+  #about-yang-zou{scroll-margin-top:4.75rem}
+  .lab-pi-portrait{position:relative;width:clamp(148px,16vw,205px);max-width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(95deg,#c3c3cf,#cdcdd9)}
+  .lab-pi-portrait img{position:absolute;display:block;top:8%;left:0;width:100%;height:auto}
+  .lab-pi-copy{max-width:68ch}
+  .lab-role{color:var(--lab-muted)}
+  .lab-links{display:flex;flex-wrap:wrap;gap:.45rem 1.35rem;margin-top:.95rem}
+  .lab-more{font-size:.91rem;font-weight:615}
+  .lab-module{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:start}
+  .lab-list{min-width:0;margin:0;padding:0;list-style:none}
+  .lab-list li{padding:.74rem 0;display:grid;grid-template-columns:7.1rem minmax(0,1fr);gap:.7rem;align-items:baseline;border-bottom:1px solid var(--lab-line)}
+  .lab-list li:first-child{padding-top:0}
+  .lab-list li:last-child{border-bottom:0;padding-bottom:0}
+  .lab-list li:not(:has(time)){display:block}
+  .lab-list time,.lab-list p{font-size:.9rem;color:var(--lab-muted)}
+  .lab-list a{font-weight:580}
+  .lab-list p{margin:.22rem 0 0}
+  @media(max-width:740px){.lab-module,.lab-themes{grid-template-columns:1fr}.lab-module{gap:1.4rem}.lab-pi{grid-template-columns:minmax(0,175px) minmax(0,1fr)}}
+  @media(max-width:510px){.lab-pi{grid-template-columns:1fr;gap:1.3rem}.lab-pi-portrait{width:148px}.lab-list li{grid-template-columns:1fr;gap:.1rem}.lab-slide img{height:clamp(225px,65vw,340px)}}
+</style>
+{{ end }}

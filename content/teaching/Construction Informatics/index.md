@@ -2,7 +2,8 @@
 title: CIVIL305 Construction Informatics
 summary: Construction Informatics
 date: 2024-07-29
-type: docs
+type: teaching
+layout: legacy-redirect
 math: false
 tags:
   - Laser scanning

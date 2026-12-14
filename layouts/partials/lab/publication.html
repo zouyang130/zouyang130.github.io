@@ -1,0 +1,26 @@
+{{ $doiURL := "" }}
+{{ with .doi }}{{ $doiURL = printf "https://doi.org/%s" . }}{{ end }}
+{{ $link := $doiURL | default .source }}
+{{ $citation := printf "%s (%d). “%s.” %s" (delimit .authors ", ") (int .year) .title .venue }}
+{{ with .volume }}{{ $citation = printf "%s, %s" $citation . }}{{ end }}
+{{ with .issue }}{{ $citation = printf "%s(%s)" $citation . }}{{ end }}
+{{ with .pages }}{{ $citation = printf "%s, %s" $citation . }}{{ end }}
+{{ with .status }}{{ $citation = printf "%s. %s" $citation . }}{{ end }}
+{{ $citation = printf "%s." (strings.TrimSuffix "." $citation) }}
+{{ with $link }}{{ $citation = printf "%s %s" $citation . }}{{ end }}
+<li id="{{ .id }}" class="rica-pub-record" data-publication data-year="{{ .year }}" data-type="{{ .type }}" data-search="{{ .title }} {{ delimit .authors " " }} {{ .venue }} {{ .doi }}">
+  <p class="rica-pub-authors">{{ range $i, $author := .authors }}{{ if $i }}, {{ end }}{{ if eq $author "Yang Zou" }}<strong>Yang Zou</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>
+  <p class="rica-pub-title">{{ with $link }}<a href="{{ . }}">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}</p>
+  <p class="rica-pub-venue"><em>{{ .venue }}</em>{{ with .volume }}, {{ . }}{{ end }}{{ with .issue }}({{ . }}){{ end }}{{ with .pages }}, {{ . }}{{ end }}{{ with .status }}. {{ . }}{{ end }}</p>
+  <div class="rica-pub-actions">
+    <details class="rica-citation">
+      <summary>Cite</summary>
+      <div class="rica-citation-panel">
+        <p>{{ $citation }}</p>
+        {{ $bib := resources.FromString (printf "citation/%s.bib" .id) (partial "lab/bibtex.html" .) }}<a href="{{ $bib.RelPermalink }}" download>Download BibTeX</a>
+      </div>
+    </details>
+    {{ with $doiURL }}<a class="rica-pub-button" href="{{ . }}" aria-label="DOI: {{ $.title }}">DOI</a>
+    {{ else }}{{ with .source }}<a class="rica-pub-button" href="{{ . }}">Proceedings</a>{{ else }}<span class="rica-no-doi">DOI not verified</span>{{ end }}{{ end }}
+  </div>
+</li>
