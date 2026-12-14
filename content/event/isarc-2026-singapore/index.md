@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "ISARC 2026 technical symposium"
 date: "2026-06-23"
 publishDate: "2026-12-14T00:00:00Z"
