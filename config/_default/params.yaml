@@ -36,7 +36,7 @@ header:
     show_theme_chooser: false
     logo:
       filename: "loughborough-university-logo.svg"
-      text: "Yang Zou"
+      text: "RICA Group"
 
 # Site footer
 footer:
