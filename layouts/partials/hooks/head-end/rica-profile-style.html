@@ -1,18 +1,39 @@
 {{ if eq .Layout "rica-profile" }}
 <style>
-  .rica-profile{max-width:1040px}
-  .rica-profile-header{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:clamp(1.35rem,5vw,3.2rem);align-items:center;margin:0 0 2.5rem}
+  .rica-directory.rica-profile{max-width:1100px}
+  .rica-profile-header{display:grid;grid-template-columns:minmax(0,195px) minmax(0,1fr);gap:clamp(1.25rem,5vw,3rem);align-items:center;margin:0 0 clamp(1.9rem,5vw,3.5rem)}
   .rica-profile-portrait{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(95deg,#c3c3cf,#cdcdd9)}
   .rica-profile-portrait img{position:absolute;display:block;top:8%;left:0;width:100%;height:auto}
-  .rica-profile-header h1{margin:0 0 .6rem}
-  .rica-profile-header p{margin:.22rem 0}
-  .rica-profile-role{font-size:1.14rem;font-weight:620}
-  .rica-profile-links{display:flex;flex-wrap:wrap;gap:.38rem 1.05rem;list-style:none;padding:0;margin:.82rem 0 0;font-size:.92rem}
-  .rica-profile-content{max-width:75ch;margin-inline:auto}
-  .rica-profile-content h2{border-top:1px solid var(--rica-line);margin:1.75rem 0 .9rem;padding-top:1.5rem}
-  .rica-profile-content p{margin:.8rem 0}
-  .rica-profile-content ul{margin:.8rem 0;padding-left:1.3rem;list-style:disc}
-  .rica-profile-content li{margin:.32rem 0}
-  @media(max-width:580px){.rica-profile-header{grid-template-columns:1fr;gap:1.18rem}.rica-profile-portrait{max-width:155px}}
+  .rica-profile .rica-profile-header h1{margin:0 0 .45rem}
+  .rica-profile-header p{margin:.2rem 0}
+  .rica-profile-role{font-size:1.12rem;font-weight:620}
+  .rica-profile-links{display:flex;flex-wrap:wrap;gap:.36rem 1.05rem;list-style:none;padding:0;margin:.8rem 0 0;font-size:.9rem}
+  .rica-profile-section{display:grid;grid-template-columns:minmax(9rem,.75fr) minmax(0,2.5fr);gap:clamp(1.15rem,4vw,2.8rem);border-top:1px solid var(--rica-line);padding:clamp(1.45rem,3.7vw,2.35rem) 0}
+  .rica-profile-section h2{font-size:clamp(1.45rem,2.8vw,1.95rem);margin:0}
+  .rica-profile-copy{max-width:69ch}
+  .rica-profile-copy p{margin:0 0 .85rem}
+  .rica-profile-copy p:last-child{margin-bottom:0}
+  .rica-profile-timelines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.65rem clamp(1.3rem,4vw,2.6rem)}
+  .rica-profile-timelines h3{margin:0 0 1.1rem}
+  .rica-profile-timeline{list-style:none;margin:0;padding:0 0 0 1rem;border-inline-start:1px solid var(--rica-line)}
+  .rica-profile-timeline li{position:relative;padding-bottom:1.03rem}
+  .rica-profile-timeline li:last-child{padding-bottom:0}
+  .rica-profile-timeline li::before{content:"";position:absolute;inset-inline-start:calc(-1rem - 4.5px);top:.44rem;width:8px;height:8px;border:1px solid var(--rica-muted);background:var(--rica-paper);border-radius:50%}
+  .rica-profile-timeline .rica-profile-timeline-current::before{background:var(--rica-ink);border-color:var(--rica-ink)}
+  .rica-profile-period,.rica-profile-institution,.rica-profile-note{color:var(--rica-muted);margin:0;font-size:.87rem}
+  .rica-profile-period{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rica-profile .rica-profile-timeline h4{font-size:1rem;line-height:1.35;margin:.14rem 0}
+  .rica-profile-note{font-size:.8rem}
+  .rica-profile-research{margin:.85rem 0}
+  .rica-profile-research dt{font-weight:630;margin-top:.65rem}
+  .rica-profile-research dd{margin:0;color:var(--rica-muted)}
+  .rica-profile-roles{list-style:none;padding:0;margin:0 0 1rem}
+  .rica-profile-roles li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.15rem 1rem;padding:.65rem 0;border-bottom:1px solid var(--rica-line)}
+  .rica-profile-roles li:first-child{padding-top:0}
+  .rica-profile-roles li h3{font-size:1rem;margin:0 0 .22rem}
+  .rica-profile-roles li p{margin:0;color:var(--rica-muted);font-size:.9rem}
+  @media(max-width:780px){.rica-profile-section{grid-template-columns:1fr}}
+  @media(max-width:520px){.rica-profile-header,.rica-profile-timelines{grid-template-columns:1fr}.rica-profile-portrait{max-width:145px}}
+  @media print{.rica-profile-timeline li,.rica-profile-roles li{break-inside:avoid}}
 </style>
 {{ end }}

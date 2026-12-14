@@ -15,12 +15,69 @@
       </ul>
     </div>
   </header>
-  <div class="rica-profile-content">
-    <h2>Biography</h2>
-    <p>Yang Zou {{ .Params.bio.opening }}</p>
-    <p>{{ .Params.bio.appointments }}</p>
-    <p>{{ .Params.bio.service | markdownify }}</p>
-    {{ .Content }}
-  </div>
+
+  <section class="rica-profile-section" aria-labelledby="profile-biography">
+    <h2 id="profile-biography">Biography</h2>
+    <div class="rica-profile-copy"><p>{{ .Params.biography }}</p></div>
+  </section>
+
+  <section class="rica-profile-section" aria-labelledby="profile-history">
+    <h2 id="profile-history">Career &amp; education</h2>
+    <div class="rica-profile-timelines">
+      {{ range .Params.timelines }}
+      <div>
+        <h3>{{ .title }}</h3>
+        <ol class="rica-profile-timeline" role="list">
+          {{ range .entries }}
+          <li{{ if .current }} class="rica-profile-timeline-current"{{ end }}>
+            <p class="rica-profile-period">{{ .period }}</p>
+            <h4>{{ .title }}</h4>
+            <p class="rica-profile-institution">{{ .institution }}</p>
+            {{ with .note }}<p class="rica-profile-note">{{ . }}</p>{{ end }}
+          </li>
+          {{ end }}
+        </ol>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="rica-profile-section" aria-labelledby="profile-research">
+    <h2 id="profile-research">Research interests</h2>
+    <div class="rica-profile-copy">
+      <p>{{ .Params.research_intro }}</p>
+      <dl class="rica-profile-research">
+        {{ range .Params.research }}<dt>{{ .title }}</dt><dd>{{ .description }}</dd>{{ end }}
+      </dl>
+      <p><a href="{{ "projects/" | relURL }}">Research projects</a> · <a href="{{ "publication/" | relURL }}">Publications</a></p>
+    </div>
+  </section>
+
+  <section class="rica-profile-section" aria-labelledby="profile-leadership">
+    <h2 id="profile-leadership">Leadership &amp; service</h2>
+    <div class="rica-profile-copy">
+      <ul class="rica-profile-roles" role="list">
+        {{ range .Params.roles }}
+        <li>
+          <div>
+            <h3>{{ .title }}</h3>
+            <p>{{ if .url }}<a href="{{ .url }}">{{ .organisation }}</a>{{ else }}{{ .organisation }}{{ end }}</p>
+          </div>
+          {{ with .period }}<span class="rica-profile-period">{{ . }}</span>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+      <p>{{ .Params.previous_roles }}</p>
+      <p>Yang is a Chartered Member of the Chartered Institute of Building and an Associate Fellow of Advance HE.</p>
+      <p><a href="{{ "/#selected-awards" | relURL }}">Selected awards</a> · <a href="{{ "teaching/" | relURL }}">Teaching</a> · <a href="{{ "people/" | relURL }}">Doctoral researchers and alumni</a></p>
+    </div>
+  </section>
+
+  {{ with .Params.personal_interests }}
+  <section class="rica-profile-section" aria-labelledby="profile-personal">
+    <h2 id="profile-personal">Outside work</h2>
+    <div class="rica-profile-copy"><p>{{ . | markdownify }}</p></div>
+  </section>
+  {{ end }}
 </article>
 {{ end }}
