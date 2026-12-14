@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="rica-directory rica-story">
+  <header>
+    <p class="rica-story-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ $page := . }}
+  {{ with .Resources.GetMatch "featured.*" }}
+    <figure class="rica-story-feature">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $page.Params.photo_alt }}">
+    </figure>
+  {{ end }}
+  <div class="rica-story-copy">{{ .Content }}</div>
+  {{ with .Params.photos }}
+    <div class="rica-story-photos">
+      {{ range . }}
+        {{ $entry := . }}
+        {{ with $page.Resources.GetMatch .file }}
+          <figure><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $entry.alt }}" loading="lazy"></figure>
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ end }}
+  {{ with site.GetPage "/post" }}<p class="rica-story-back"><a href="{{ .RelPermalink }}">← All news</a></p>{{ end }}
+</article>
+{{ end }}

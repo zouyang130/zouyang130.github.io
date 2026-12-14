@@ -1,15 +1,14 @@
 ---
-title: "Mudan Wang: AI-enabled geometric digital twins"
+title: "Seminar: Dr Mudan Wang from Cambridge to speak on AI-enabled geometric digital twins"
 date: "2026-11-09"
 publishDate: "2026-12-14T00:00:00Z"
 date_label: "9 Nov 2026"
 event: "Mudan Wang: AI-enabled geometric digital twins"
-event_url: "https://www.linkedin.com/posts/yangzou89_digitaltwins-ai-construction-ugcPost-7525680694644219905-XC_h/"
 location: "Loughborough University"
 all_day: true
-summary: "Dr Mudan Wang of the University of Cambridge visited Yang Zou and colleagues and spoke about methods for creating and interacting with geometric digital twins."
+summary: "Dr Mudan Wang from the University of Cambridge will visit Loughborough to speak on AI-enabled geometric digital twins for buildings and infrastructure."
 ---
 
-Dr Mudan Wang of the University of Cambridge visited Yang Zou and colleagues and spoke about methods for creating and interacting with geometric digital twins.
+Join us for a seminar by Dr Mudan Wang from the University of Cambridge on geometric digital twins. She will discuss automated 3D reconstruction, ways of using language models to interact with digital twins, and how muon tomography can help investigate hidden bridge reinforcement.
 
-[Event information](https://www.linkedin.com/posts/yangzou89_digitaltwins-ai-construction-ugcPost-7525680694644219905-XC_h/)
+[Visit recap and photos](/post/2026-11-09-mudan-wang-geometric-digital-twins/)

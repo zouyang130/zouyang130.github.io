@@ -1,12 +1,15 @@
 ---
-title: "Yang Zou appointed IAARC Vice President for Industry and Membership"
-date: 2026-07-02
-slug: 2026-07-02-iaarc-vice-president
-summary: "Yang Zou was appointed Vice President (Industry & Membership) of the International Association for Automation and Robotics in Construction. His responsibilities include strengthening industry engagement and supporting the association’s membership."
+title: "Taking on a new role as IAARC Vice President for Industry and Membership"
+date: "2026-07-02"
+slug: "2026-07-02-iaarc-vice-president"
+summary: "I’m honoured to have been appointed IAARC Vice President for Industry and Membership."
+layout: "rica-story"
+photo_alt: "International Association for Automation and Robotics in Construction logo"
+photos: []
 ---
 
-Yang Zou was appointed Vice President (Industry & Membership) of the International Association for Automation and Robotics in Construction. His responsibilities include strengthening industry engagement and supporting the association’s membership.
+I’m honoured to have been appointed Vice President (Industry & Membership) of the International Association for Automation and Robotics in Construction. I’m looking forward to giving industry colleagues more ways to take part and helping researchers and practitioners learn from one another.
 
-[Original LinkedIn post](https://www.linkedin.com/posts/yangzou89_iaarc-constructionrobotics-constructionautomation-activity-7478443019717795840-phjK/)
+Thank you to the IAARC community for the trust. I’m looking forward to working with you all.
 
 [IAARC leadership](https://www.iaarc.org/about/organization)

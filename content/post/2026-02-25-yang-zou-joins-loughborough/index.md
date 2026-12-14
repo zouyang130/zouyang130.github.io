@@ -1,12 +1,15 @@
 ---
-title: "Yang Zou joins Loughborough University"
-date: 2026-02-25
-slug: 2026-02-25-yang-zou-joins-loughborough
-summary: "Yang Zou joined the School of Architecture, Building and Civil Engineering at Loughborough University as Professor of Construction Automation and Robotics. His work brings digital and robotic methods to construction and infrastructure."
+title: "Joining Loughborough University as Professor of Construction Automation and Robotics"
+date: "2026-02-25"
+slug: "2026-02-25-yang-zou-joins-loughborough"
+summary: "I’m delighted to have joined the School of Architecture, Building and Civil Engineering at Loughborough University."
+layout: "rica-story"
+photo_alt: "Loughborough University campus"
+photos: []
 ---
 
-Yang Zou joined the School of Architecture, Building and Civil Engineering at Loughborough University as Professor of Construction Automation and Robotics. His work brings digital and robotic methods to construction and infrastructure.
+I’m delighted to have joined the School of Architecture, Building and Civil Engineering at Loughborough University as Professor of Construction Automation and Robotics. I’ll be working on how robotics, AI, sensing and digital twins can make construction and infrastructure safer, more productive and more sustainable.
 
-[Original LinkedIn post](https://www.linkedin.com/posts/yangzou89_i-am-excited-to-share-that-this-week-i-have-activity-7432431331109670912-GwfJ/)
+Thank you for the warm welcome. I look forward to getting to know colleagues and working with industry partners on the problems they face in practice.
 
-[Yang Zou’s university profile](https://www.lboro.ac.uk/schools/abce/staff/yang-zou/)
+[University profile](https://www.lboro.ac.uk/schools/abce/staff/yang-zou/)

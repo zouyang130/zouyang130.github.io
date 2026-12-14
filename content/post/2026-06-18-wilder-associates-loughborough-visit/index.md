@@ -1,10 +1,13 @@
 ---
-title: "Wilder Associates visits Loughborough"
-date: 2026-06-18
-slug: 2026-06-18-wilder-associates-loughborough-visit
-summary: "Yang Zou welcomed Peter Wilder of Wilder Associates to Loughborough. The visit brought university colleagues and industry practitioners together to discuss research and explore common interests."
+title: "Welcoming Peter Wilder to Loughborough"
+date: "2026-06-18"
+slug: "2026-06-18-wilder-associates-loughborough-visit"
+summary: "It was a pleasure to welcome Peter Wilder from Wilder Associates to Loughborough to talk about AI and robotics across the built environment."
+layout: "rica-story"
+photo_alt: "Peter Wilder with Yang Zou and colleagues at Loughborough"
+photos: [{"file": "news-photo-02.jpg", "alt": "Additional image 2 for Welcoming Peter Wilder to Loughborough"}, {"file": "news-photo-03.jpg", "alt": "Additional image 3 for Welcoming Peter Wilder to Loughborough"}, {"file": "news-photo-04.jpg", "alt": "Additional image 4 for Welcoming Peter Wilder to Loughborough"}]
 ---
 
-Yang Zou welcomed Peter Wilder of Wilder Associates to Loughborough. The visit brought university colleagues and industry practitioners together to discuss research and explore common interests.
+It was a pleasure to welcome Peter Wilder from Wilder Associates and introduce him to our researchers. We talked about where AI and robotics could help across the life of a built asset, from design and construction through to operation.
 
-[Original LinkedIn post](https://www.linkedin.com/posts/yangzou89_it-was-a-pleasure-to-welcome-peter-wilder-activity-7473494881982779392-4GJa/)
+Thank you, Peter, for bringing an industry perspective, and to Cheng Zhang, Sergio Cavalaro, Zhiqi Hu and our colleagues for joining the discussion.

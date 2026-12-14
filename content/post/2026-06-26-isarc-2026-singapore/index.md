@@ -1,12 +1,15 @@
 ---
-title: "Yang Zou attends ISARC 2026 in Singapore"
-date: 2026-06-26
-slug: 2026-06-26-isarc-2026-singapore
-summary: "Yang Zou attended the 43rd International Symposium on Automation and Robotics in Construction at the National University of Singapore. The symposium brought together research on construction robotics, automation and digital workflows."
+title: "Four presentations from our group at ISARC 2026 in Singapore"
+date: "2026-06-26"
+slug: "2026-06-26-isarc-2026-singapore"
+summary: "Our team gave four presentations at ISARC 2026 at the National University of Singapore, and it was great to reconnect with the construction automation community."
+layout: "rica-story"
+photo_alt: "Yang Zou and colleagues at ISARC 2026 in Singapore"
+photos: []
 ---
 
-Yang Zou attended the 43rd International Symposium on Automation and Robotics in Construction at the National University of Singapore. The symposium brought together research on construction robotics, automation and digital workflows.
+It was good to be back with the construction automation community at the National University of Singapore. Ajay Agrawal, Zhen Zhang, Tao Yang and Salik Ahmed Khan gave four presentations on our work in AI for construction.
 
-[Original LinkedIn post](https://www.linkedin.com/posts/yangzou89_attending-isarc-2026-at-nus-singapore-was-activity-7476314536120156160-ztbw/)
+The discussions left me with a question I’d like us to keep asking: what will it take to make the robotics research we see at ISARC useful on everyday construction sites? Thanks to the organisers for bringing everyone together.
 
 [ISARC 2026 programme](https://www.iaarc.org/isarc-2026/overview)

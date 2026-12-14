@@ -1,15 +1,14 @@
 ---
-title: "Nan Li: Resilience of interdependent urban infrastructure"
+title: "Seminar: Professor Nan Li from Tsinghua University to speak on urban infrastructure resilience"
 date: "2026-10-16"
 publishDate: "2026-12-14T00:00:00Z"
 date_label: "16 Oct 2026"
 event: "Nan Li: Resilience of interdependent urban infrastructure"
-event_url: "https://www.linkedin.com/posts/yangzou89_infrastructureresilience-disasterresilience-ugcPost-7516968932306481152-aXTF/"
 location: "Loughborough University"
 all_day: true
-summary: "Professor Nan Li of Tsinghua University visited Loughborough and presented research on cascading infrastructure failures and post-disaster recovery."
+summary: "Professor Nan Li from Tsinghua University will visit Loughborough to speak about disaster resilience in interdependent infrastructure networks."
 ---
 
-Professor Nan Li of Tsinghua University visited Loughborough and presented research on cascading infrastructure failures and post-disaster recovery.
+We’re pleased to welcome Professor Nan Li from Tsinghua University. His seminar will look at how disruptions can cascade across transport, power, water and gas networks, and how understanding those dependencies can help cities coordinate recovery after a disaster.
 
-[Event information](https://www.linkedin.com/posts/yangzou89_infrastructureresilience-disasterresilience-ugcPost-7516968932306481152-aXTF/)
+[Visit recap and photos](/post/2026-10-16-nan-li-infrastructure-resilience/)
