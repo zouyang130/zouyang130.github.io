@@ -1,8 +1,8 @@
 {{ define "main" }}
-<div class="lab-home">
-  <section><h1>{{ .Title }}</h1>
-  <h2>Recent &amp; Upcoming Events</h2>
-  {{ partial "lab/events.html" (dict "limit" 0) }}
-  </section>
+<div class="lab-home rica-events-page">
+  <div class="lab-inner">
+    <h1>{{ .Title }}</h1>
+  </div>
+  {{ partial "lab/events.html" (dict "group" true) }}
 </div>
 {{ end }}

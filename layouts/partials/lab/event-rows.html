@@ -1,0 +1,9 @@
+<ul class="lab-list rica-event-list">
+  {{ range . }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Params.date_label | default (.Date.Format "2 Jan 2006") }}</time>
+      <div><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.location }}<p>{{ . }}</p>{{ end }}</div>
+    </li>
+  {{ else }}<li>No events listed.</li>
+  {{ end }}
+</ul>

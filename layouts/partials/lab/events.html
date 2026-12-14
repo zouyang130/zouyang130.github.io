@@ -1,14 +1,31 @@
 {{ $events := where site.RegularPages "Section" "event" }}
-{{ $upcoming := where $events "Date" "ge" now }}
-{{ $recent := where $events "Date" "lt" now }}
-{{ $items := $upcoming.ByDate | append $recent.ByDate.Reverse }}
-<ul class="lab-list">
-  {{ range first (.limit | default (len $items)) $items }}
-    <li>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </li>
+{{ $upcoming := slice }}
+{{ $recent := slice }}
+{{ range $events }}
+  {{ $end := .Date }}
+  {{ with .Params.date_end }}{{ $end = time.AsTime . }}{{ end }}
+  {{ if ge $end now }}
+    {{ $upcoming = $upcoming | append . }}
   {{ else }}
-    <li>Seminars, talks and group events will appear here.</li>
+    {{ $recent = $recent | append . }}
   {{ end }}
-</ul>
+{{ end }}
+{{ $upcoming = sort $upcoming "Date" "asc" }}
+{{ $recent = sort $recent "Date" "desc" }}
+{{ $items := $upcoming | append $recent }}
+{{ if .group }}
+  <section class="lab-band" aria-labelledby="upcoming-events-heading">
+    <div class="lab-inner lab-module">
+      <h2 id="upcoming-events-heading">Upcoming Events</h2>
+      {{ partial "lab/event-rows.html" $upcoming }}
+    </div>
+  </section>
+  <section class="lab-band lab-tint" aria-labelledby="past-events-heading">
+    <div class="lab-inner lab-module">
+      <h2 id="past-events-heading">Past Events</h2>
+      {{ partial "lab/event-rows.html" $recent }}
+    </div>
+  </section>
+{{ else }}
+  {{ partial "lab/event-rows.html" (first (.limit | default (len $items)) $items) }}
+{{ end }}

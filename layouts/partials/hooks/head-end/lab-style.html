@@ -1,6 +1,7 @@
-{{ if .IsHome }}
+{{ if or .IsHome (and .IsSection (eq .Section "event")) }}
 <style>
   .page-body{margin-block:0}
+  .rica-events-page > .lab-inner:first-child{padding-top:clamp(1.8rem,5vw,4rem)}
 
   .lab-home{--lab-ink:#161616;--lab-muted:#545454;--lab-line:#deded9;--lab-tint:#f5f5f2;--lab-gutter:clamp(1.25rem,5vw,5rem);color:var(--lab-ink);background:#fff;font:1.0625rem/1.6 system-ui,sans-serif}
   .lab-home h1,.lab-home h2,.lab-home dt{color:var(--lab-ink);font-family:inherit;font-weight:650;line-height:1.12;letter-spacing:-.027em}
