@@ -1,7 +1,7 @@
 ---
 title: RICA
 group:
-  name: Robotics for Infrastructure and Construction Automation (RICA) Lab
+  name: Robotics for Infrastructure and Construction Automation (RICA) Group
   introduction: "We develop robotic and digital systems to make construction safer and more productive and infrastructure more resilient. Our work brings together construction and infrastructure engineering, robotics and computer science."
   slides:
     - image: media/group-2025-12-16.jpg

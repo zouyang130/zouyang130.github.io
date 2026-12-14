@@ -16,11 +16,11 @@ links:
   - label: LinkedIn
     url: https://uk.linkedin.com/in/yangzou89
 bio:
-  opening: "is a Professor and Chair in Construction Automation and Robotics in the School of Architecture, Building and Civil Engineering at Loughborough University. He leads the Robotics for Infrastructure and Construction Automation (RICA) Lab. He received his PhD from the University of Liverpool in 2017 and held academic appointments at the University of Auckland as Lecturer (2018), Senior Lecturer (2022), and Senior Lecturer Above the Bar (2024)."
+  opening: "is a Professor and Chair in Construction Automation and Robotics in the School of Architecture, Building and Civil Engineering at Loughborough University. He leads the Robotics for Infrastructure and Construction Automation (RICA) Group. He received his PhD from the University of Liverpool in 2017 and held academic appointments at the University of Auckland as Lecturer (2018), Senior Lecturer (2022), and Senior Lecturer Above the Bar (2024)."
   appointments: "At the University of Auckland, he served as Director of the Smart Digital Lab (2022–26), Co-champion of the Trimble Technology Lab (TTL) (2022–26), and Group Leader of Construction Engineering and Management (CEM) (2024–26)."
   service: "He currently serves as Vice President (Industry & Membership) of the [International Association for Automation and Robotics in Construction (IAARC)](https://www.iaarc.org/) and as a member of the Board of Directors of the [Asian Group of Civil Engineering Informatics (AGCEI)](https://www.iccbei2027.auckland.ac.nz/)."
 biography: >-
-  Yang Zou is Professor and Chair in Construction Automation and Robotics in the School of Architecture, Building and Civil Engineering at Loughborough University, where he leads the Robotics for Infrastructure and Construction Automation (RICA) Lab. Before joining Loughborough, he taught and led research in construction engineering and management at the University of Auckland.
+  Yang Zou is Professor and Chair in Construction Automation and Robotics in the School of Architecture, Building and Civil Engineering at Loughborough University, where he leads the Robotics for Infrastructure and Construction Automation (RICA) Group. Before joining Loughborough, he taught and led research in construction engineering and management at the University of Auckland.
 research_intro: >-
   Yang develops intelligent and robotic systems to make construction safer and more productive and infrastructure more resilient.
 research:
