@@ -1,0 +1,7 @@
+{{ with site.Params.ricaGoatCounter }}
+  {{ if hugo.IsProduction }}
+    {{ with resources.Get "js/rica-analytics.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-endpoint="{{ site.Params.ricaGoatCounter }}"></script>
+    {{ end }}
+  {{ end }}
+{{ end }}

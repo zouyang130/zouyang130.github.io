@@ -59,3 +59,6 @@ features:
     enable: false
   privacy_pack:
     enable: false
+
+# Public analytics collection endpoint (not a dashboard credential).
+ricaGoatCounter: "https://zouyang130.goatcounter.com/count"

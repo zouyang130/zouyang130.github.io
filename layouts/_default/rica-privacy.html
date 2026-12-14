@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="rica-directory" aria-labelledby="rica-privacy-heading">
+  <h1 id="rica-privacy-heading">{{ .Title }}</h1>
+  <div style="max-width:70ch">
+    {{ .Content }}
+    <div data-rica-analytics-preference></div>
+  </div>
+</section>
+{{ end }}
