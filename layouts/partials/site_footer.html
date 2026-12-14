@@ -1,0 +1,5 @@
+<footer class="container mx-auto flex flex-col justify-items-center text-sm leading-6 mt-24 mb-4 text-slate-700 dark:text-slate-200">
+  {{ partial "functions/get_hook" (dict "hook" "footer-start" "context" .) }}
+  {{ $footer := site.Params.footer.blox | default "minimal" }}
+  {{ partial (printf "components/footers/%s.html" $footer) . }}
+</footer>
